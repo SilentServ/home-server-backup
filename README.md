@@ -1,5 +1,7 @@
 # home-server-backup
 
+[![check](https://github.com/SilentServ/home-server-backup/actions/workflows/check.yml/badge.svg)](https://github.com/SilentServ/home-server-backup/actions/workflows/check.yml)
+
 Two small Bash scripts for a home server: one makes a nightly backup and copies it to another computer, the other tells you whether that backup is recent and actually opens.
 
 No accounts, no agents, nothing to install beyond `tar` and `rsync`. Read them before you run them; they're short on purpose.
