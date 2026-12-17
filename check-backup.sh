@@ -13,7 +13,7 @@ MIN_SIZE_KB=1024   # smaller than this is suspicious for a whole server
 
 problem() { echo "PROBLEM: $*"; exit 1; }
 
-latest=$(ls -1t "$BACKUPS"/backup-*.tar.gz 2>/dev/null | head -1)
+latest=$(find "$BACKUPS" -maxdepth 1 -name 'backup-*.tar.gz' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)
 [ -n "$latest" ] || problem "no backups found in $BACKUPS"
 
 age_h=$(( ( $(date +%s) - $(stat -c %Y "$latest") ) / 3600 ))
@@ -32,7 +32,7 @@ if [ "${2:-}" = --restore ]; then
   trap 'rm -rf "$dir"' EXIT
   tar -xzf "$latest" -C "$dir" || problem "unpacking failed"
   echo "Unpacked into a temporary folder. Top level:"
-  ls -la "$dir" | tail -n +2
+  find "$dir" -mindepth 1 -maxdepth 1 -printf '  %f\n'
   echo "(the temporary folder is deleted when this script ends)"
 fi
 echo "OK"
